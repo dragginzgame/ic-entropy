@@ -5,7 +5,12 @@
 ### 🧪 Testing
 
 - Move the installed qualification canister and native driver together to Wire
-  0.33.0 sparse frames.
+  0.34.0 sparse frames.
+
+### 🔧 Tooling
+
+- Select Platform Runtime and its executor guard at 0.23.28 in both workspaces.
+  The qualification probe also uses the matching endpoint macros.
 
 ## [0.7.1] - 2026-11-28
 
