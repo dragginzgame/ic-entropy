@@ -26,7 +26,7 @@ make qualification-check
 make test-installed
 ```
 
-Setup uses the shared Rust-tool installer for IC Testkit 0.110.4's
+Setup uses the shared Rust-tool installer for IC Testkit 0.111.0's
 `prepare_server` example with `managed-server`. The setup script explicitly
 downloads Testkit's selected archive; Testkit authenticates the archive and
 executable and performs bounded decompression. Prepared server bytes live under

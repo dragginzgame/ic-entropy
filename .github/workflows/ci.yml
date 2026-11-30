@@ -22,9 +22,6 @@ jobs:
           - os: macos-15
             job-timeout: 30
             tools-timeout: 12
-          - os: macos-15-intel
-            job-timeout: 45
-            tools-timeout: 20
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ matrix.job-timeout }}
     steps:

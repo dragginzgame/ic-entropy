@@ -1,9 +1,9 @@
 # Toko Tooling snapshot v1
-# version	0.46.9
+# version	0.47.0
 # layout	vendor
 format	1
 source	https://crates.io/crates/toko-tooling
-revision	42cc531ac13934abd2fff578d828bc36166edda0612dc9c6e5fdcbf8af1e6257
+revision	acd5426e8fe16b4e8c36ae3134a807f29d2b6a245ef06bae1b4efb39a3a7149a
 # entrypoint	TOKO-TOOLING.md
 # entrypoint	vendor/toko-tooling/make/consumer.mk
 # entrypoint	vendor/toko-tooling/make/release.mk
@@ -29,7 +29,7 @@ revision	42cc531ac13934abd2fff578d828bc36166edda0612dc9c6e5fdcbf8af1e6257
 # entrypoint	vendor/toko-tooling/scripts/ci/check-cargo-dependency-boundaries.sh
 # entrypoint	vendor/toko-tooling/scripts/ci/SetupDiagnostics.pm
 # entrypoint	vendor/toko-tooling/scripts/ci/extract-workflow-step.sh
-file	0a9832247b124afd4ce78c19a563a32ced1ba61a94cbe6ce2557cef4257b8d64	-	TOKO-TOOLING.md
+file	17c7755d4e944f76ba5d6ec546b958ef880a4fade2d6315fe6a546402eebff72	-	TOKO-TOOLING.md
 file	e5be6f538ee619be119aef9b3fca9d156f35c08732d9775e4e2efd698db8cbd7	-	vendor/toko-tooling/make/consumer.mk
 file	4835699ea2ad56ede6f1f89b6b070854a86891cec62ac13af8884252476ede51	-	vendor/toko-tooling/make/release.mk
 file	f83e4bd3143a04e954f77eb23d38b1924658aa298b0c1d3486748197861d696d	-	vendor/toko-tooling/make/cargo-publication.mk
@@ -38,7 +38,7 @@ file	1085e5521dfacb38aed065b70f905aab666ab73ef49dd5a25270c2ec2cf63710	x	vendor/t
 file	131c2c8355363578da9379aa139176cd3973e2cac654e668dc1eb21c12e8d275	x	vendor/toko-tooling/scripts/ci/cargo-release-metadata.sh
 file	a3af7084956384262842be33100f91a22fdd82b0f91b6091a00e90f8726f67fe	x	vendor/toko-tooling/scripts/ci/check-release-source.sh
 file	5a4f1abe764e1e46c472bcf1e2e38f7f998085c570f53976591c808eca884d65	-	vendor/toko-tooling/scripts/ci/check-release-changelog.sh
-file	e0f1b194ddbe5e5ae35864edc67727993511e093cff07506b4ffa503681edd52	x	vendor/toko-tooling/scripts/ci/install-ci-tool.sh
+file	296be34aa7f3dea1e376fc01b3a3ed022d0015c269e60251bc8698f78caea7c4	x	vendor/toko-tooling/scripts/ci/install-ci-tool.sh
 file	9b6997e3549c9a45220e6aa7d0a34082e3898acbc95811f01da88a58511251c5	x	vendor/toko-tooling/scripts/ci/check-dependency-pins.sh
 file	33c006822ca31a883ace2f59659a4d172f44210d1e28a008912278eaa37c52be	x	vendor/toko-tooling/scripts/ci/run-validation-stage.pl
 file	92d788bb7885dccb1d1af67e783e3770fd721282b8182185afa012a3f422a43e	x	vendor/toko-tooling/scripts/ci/read-cargo-workspace-version.sh
@@ -71,10 +71,10 @@ file	3bbcd3458afbeee5803bf4f51e624afd2b11578ee961250522c9332ed0fc7b4f	x	vendor/t
 file	e00937f22bd31231993ae9c1d7eda844227b39529466d017de44dbc1f0618026	-	vendor/toko-tooling/scripts/ci/cargo-workspace-members.jq
 file	fed2573258080a0c89c7db113208a774f615ca29c372e62c1d2334e58c165654	x	vendor/toko-tooling/scripts/ci/compare-stable-versions.pl
 file	17837800d4bfcbf7cddd31d94a0818324dd4b41f4355bfc643d9c1e45dbd1d6a	-	vendor/toko-tooling/scripts/ci/cargo-release-group.sh
-file	33060e8f4a77791ef3c97caca8a983db98a8205f933d17bb08b632ee2e1d9f30	x	vendor/toko-tooling/scripts/ci/tool-catalog-records.pl
+file	19e294b44b68e99c65b72150b6f480942ea3e37c758c7694b198b255f9b65ec9	x	vendor/toko-tooling/scripts/ci/tool-catalog-records.pl
 file	d459325be4a47909f1049a7c575c25bacffef02c4739633bd4652470d189960a	-	vendor/toko-tooling/scripts/dev/tool-store.sh
-file	f1916ce5f9727e437efb2c67252a88ec3fd2ebb91ec34507669ae37e27215aac	-	vendor/toko-tooling/scripts/dev/host-platform.sh
-file	9f29743b6961b36c2fdb285c9b08d2aec4f0dbb5bcf5584b556cb98185540574	-	vendor/toko-tooling/ci/tool-versions.env
+file	51e654a5a417230f34265fd6476e87d3902af4537049eeca0f7ef41d3ff5a5d7	-	vendor/toko-tooling/scripts/dev/host-platform.sh
+file	7fcd9fe3dba8dac6c2826c9fe6de94744e801e4f10b68885f61f09e6c74df5b8	-	vendor/toko-tooling/ci/tool-versions.env
 file	a4b6d809b689aba87afa73baa0ad8ec93a79f6315dce8a4aff6ab0cdcc06f256	-	vendor/toko-tooling/scripts/ci/dependency-pins.jq
 file	6d71f4d248208c9681c0986455b3178c22d837dc5c7e569a14ca9c72aa95564a	-	vendor/toko-tooling/scripts/ci/ReleaseTiming.pm
 file	eeeca9e6e7b92b888fd6547733d6136f0e7e9859d37c983f8048e60551a15c39	-	vendor/toko-tooling/scripts/ci/StableVersion.pm
@@ -92,8 +92,8 @@ file	0e8e5f0eaa605ea97713595d568f420f051458f269eef287bb4756c9592eb387	-	vendor/t
 file	1496e60b7e4058261a223e091fd747bc0124ec061eefcd039f12747b92c617b2	-	vendor/toko-tooling/scripts/dev/tooling-lock.pl
 file	5bb62496317accb40a1bf875dc96c15f47de6b10c2f272bc924f44adf16d0018	-	vendor/toko-tooling/scripts/distribution/registry-package.pl
 file	6209a1e0b83b149b199dd8f0918c227957c5113227670f29e0e42a48925a7058	x	vendor/toko-tooling/scripts/distribution/refresh-consumer.sh
-file	86036e9aa03456ed624d3b890c1917685883421a6098a01193a9637bee427346	x	vendor/toko-tooling/scripts/dev/install-host-tools.sh
-file	c913280d89dbb1c4a2c324c58448354697dff08d570ca845c7ad36ad78a321a3	x	vendor/toko-tooling/scripts/dev/install-ic-tools.sh
+file	d2af55669733017cc5d0588d313331de201d165d04693394e16f0596a2d524f5	x	vendor/toko-tooling/scripts/dev/install-host-tools.sh
+file	a7a828df9acfda0c615bd3bc234f6725dc0faa146cc81c677ee340429ad00bb8	x	vendor/toko-tooling/scripts/dev/install-ic-tools.sh
 file	ce83b2b1b16db56ce8568039e64be0f9dfae07958951a5e454332fbcfc68eb78	x	vendor/toko-tooling/scripts/dev/cloc.sh
 file	6830accbd4895c4fa2e75eff81fde8a5902cfbd78baab199351fbaa747cd3c35	x	vendor/toko-tooling/scripts/dev/toko-cloc
 file	476e5bd1acf2033b75eed5eed080e4d306fa81bc3519eef7b79239294ab637e2	x	vendor/toko-tooling/scripts/ci/run-validation-targets.sh
@@ -109,13 +109,13 @@ file	a38b6c7690bf00d9de14f2a76ec6f56a65c4694dc5d5d7d18533feac2d15780a	-	vendor/t
 file	3698e5a73cc8c9c2edc85d99a0082bce142066137d3164f2394f1446fa984b69	x	vendor/toko-tooling/scripts/ci/run-cargo-publication.sh
 file	4ca77bd13961dbca51fa47714dfca5ae1097f8a6fe664110444be6ab4c031edc	-	vendor/toko-tooling/scripts/ci/cargo-release-groups.jq
 file	e619e2d5c61deb7d58feb8b5c6283bf60f8b69d40d39e961f6d6d7c9248998f8	-	vendor/toko-tooling/scripts/ci/cargo-qualification-release.sh
-file	6d99677e86759273a88fb4149cbd4c14f2aacc99e1838a0db343d76c776f1aba	-	vendor/toko-tooling/scripts/ci/ic-tool-pins.awk
+file	ffab05d7d62689cfff197b2d7b331858947d0685690b4bfa26f1db7e5620a0a0	-	vendor/toko-tooling/scripts/ci/ic-tool-pins.awk
 file	ee9ec8f9f45ff2e61ed0287fcac6b2b3c151e802565cacd29c6eeacf32c3b97f	-	vendor/toko-tooling/scripts/dev/native-package-inputs.pl
 file	25cd0c733ee35650e18364c131537bb6523d11ad937b8291375b568dd34a3f71	-	vendor/toko-tooling/scripts/dev/OwnedTree.pm
 file	f867fd6250b0a2d475faed5a2d6c7d7feb16c4a9f134aae44d7438ec68bc42a0	-	vendor/toko-tooling/scripts/ci/shared-package-version.pl
 file	4eeaca14cfce7f551f4b9a66ebecc49a9208a861f56dced344709158dee36736	-	vendor/toko-tooling/scripts/ci/shared-companions.sh
 file	ebf236f1db579744a13bc995ec1c58c2ee87e34caed23088a6d9b75e638dd27f	x	vendor/toko-tooling/scripts/ci/verify-evidence-checksums.sh
-file	e32b68b467e75ae309748f3933fa652204617f03fb846cb042f6ab75e46837a2	-	vendor/toko-tooling/ci/ic-tools.tsv
+file	d788c3d2615990dda192abf74f1f6b7e639fefcecaa728a1fc2491d310bb32c5	-	vendor/toko-tooling/ci/ic-tools.tsv
 file	43823e64b809d92c87f68d4106f128ce3d97d56d9f3d69809f704f72782bb00d	-	vendor/toko-tooling/scripts/dev/cloc-classify.pl
 file	c8693a4bc058f31c1592c86e7037f0ed02a9719a8a0269038e0a45e16ca93c0b	-	vendor/toko-tooling/scripts/ci/validation-input-checkpoint.pl
 file	1fd11f64f7698c1b5b17049d2b1551daba3af33bbdaba92228d7fc1f743e9055	-	vendor/toko-tooling/scripts/ci/release-validation-plan.pl

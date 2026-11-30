@@ -8,7 +8,7 @@ FORMAT_RUST_ARGS := --extra-workspace qualification --extra-manifest-order packa
 LOCAL_TOOL_INSTALL_TARGETS := release-editor-setup qualification-server-setup
 LOCAL_TOOL_CHECK_TARGETS := release-editor-check qualification-server-check
 RELEASE_EDITOR_SETUP = bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-cargo-metadata --version 0.1.4 --bin ic-cargo-metadata --profile debug
-QUALIFICATION_SERVER_SETUP = bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-testkit --version 0.110.5 --example prepare_server --profile debug --features managed-server
+QUALIFICATION_SERVER_SETUP = bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-testkit --version 0.111.0 --example prepare_server --profile debug --features managed-server
 export RELEASE_DELIVERY
 include vendor/toko-tooling/make/consumer.mk
 include vendor/toko-tooling/make/cargo-dependencies.mk

@@ -69,8 +69,8 @@ parse the compiler policy. That file owns the channel, profile, components and
 Wasm target. Each host verifies the effective rustc/Cargo versions, checks
 installed components and targets, and retains checked compiler identities before
 dependency fetching. Qualify this setup
-with the workflow's `Prepare selected compiler` step; Linux execution does not
-establish execution on either macOS runner.
+with the workflow's `Prepare selected compiler` step. The Apple Silicon runner
+qualifies macOS execution.
 
 CI uses the shared `vendor/toko-tooling/.github/actions/prepare-common-tools`
 action with custom Testkit/editor
@@ -97,11 +97,10 @@ runner/download variation; these limits bound hangs rather than speed up passing
 | --- | --- | --- |
 | Core, Ubuntu 24.04 | 6m 51s | 20m |
 | Core, macOS 15 ARM | 8m 58s | 30m |
-| Core, macOS 15 Intel | 18m 19s | 45m |
 | Secrets | 10s | 5m |
 
-Tool preparation has an 8/12/20-minute step limit for Linux/macOS ARM/macOS
-Intel respectively (observed maxima 3m 11s / 4m 15s / 10m 14s). PocketIC setup
+Tool preparation has an 8-minute step limit on Linux and a 12-minute limit on
+Apple Silicon (observed maxima 3m 11s and 4m 15s). PocketIC setup
 has 5 minutes (observed maximum 45s); validation has 15 minutes (observed maximum
 4m 8s). Shorter step limits leave time for the `always()` diagnostic uploads,
 each bounded to 2 minutes. Validation output streams to the job log and a retained

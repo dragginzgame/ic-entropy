@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.3] - Unreleased
+
+### 🔧 Changed
+
+- Refresh the locked Platform Runtime, Timers, Metrics and Logging selections.
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.0. Hosted qualification covers Linux x86-64 and
+  Apple Silicon.
+
+### 🧪 Testing
+
+- Update installed qualification and its PocketIC server preparer to IC Testkit
+  0.111.0.
+
 ## [0.7.2] - 2026-11-28
 
 ### 🧪 Testing
