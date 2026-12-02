@@ -28,8 +28,10 @@ printf '#!/usr/bin/env bash\nexit 0\n' > "$fixture/scripts/release/metadata.sh"
 (
     cd "$fixture"
     perl scripts/release/stage-makeflags.pl ' --no-print-directory -- RELEASE_KIND=patch RELEASE_VERSION=0.1.11 CARGO_PUBLISH_ALL_FEATURES=1'
+    perl scripts/release/stage-makeflags.pl ' --no-print-directory -- CARGO_PUBLISH_MODE:=publish CARGO_PUBLISH_ATTEMPT_DIR:=/tmp/attempt CARGO_PUBLISH_SELECTION_DIR:=/tmp/with\ space/selection'
     if perl scripts/release/stage-makeflags.pl ' -j2 --jobserver-auth=3,4'; then exit 1; fi
     if perl scripts/release/stage-makeflags.pl ' -- RUSTFLAGS=-Cdebuginfo=0'; then exit 1; fi
+    if perl scripts/release/stage-makeflags.pl ' -- RUSTFLAGS:=-Cdebuginfo=0'; then exit 1; fi
     if perl scripts/release/stage-makeflags.pl '"unterminated'; then exit 1; fi
     # A preliminary version cannot satisfy final-version native validation.
     RELEASE_VERSION=0.1.11 bash scripts/release/adapter.sh verify > preliminary.log

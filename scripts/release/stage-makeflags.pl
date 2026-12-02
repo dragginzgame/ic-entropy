@@ -12,5 +12,6 @@ for my $word (@words) {
     if ($word eq '--') { $assignments=1; next; }
     next if !$assignments && ($word eq '--no-print-directory' || $word eq 'w');
     next if $assignments && $word =~ /\A(?:RELEASE_[A-Z_]+|CARGO_PUBLISH_[A-Z_]+)=/;
+    next if $assignments && $word =~ /\ACARGO_PUBLISH_(?:MODE|SELECTION_DIR|ATTEMPT_DIR):=/;
     exit 1;
 }

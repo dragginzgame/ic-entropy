@@ -78,14 +78,11 @@ recipes included in the cache key and ordered setup/check hooks. Restored Cargo
 tools always pass their existing receipt and byte checks; missing or corrupt
 generations retain the installer's rebuild/refusal behavior. Common tool cache
 keys include compiler, native build environment, catalogs and installer inputs.
-Compiled-tool setup and checks include Testkit's `prepare_server` example, while PocketIC acquisition
-is a separate CI step. Successfully admitted compiled tools can therefore be
-saved before a transient simulator download failure. Explicit simulator setup
-uses curl's bounded transient retries with sanitized download diagnostics.
-Checksum, preparation and cancellation failures retain their failure status;
-the consumer explicitly downloads Testkit's selected asset, and Testkit owns
-authentication and bounded decompression. CI
-uploads redacted setup diagnostics and does not cancel other hosts on failure.
+Compiled-tool setup and checks include `ic-testkit-server`. A separate CI step
+runs its `setup` command so admitted compiled tools can be cached even if the
+download fails. Testkit owns the bounded download attempt, authentication,
+decompression and cancellation. CI uploads Testkit's structured download and
+preparation reports and lets the other host complete if setup fails.
 
 CI job budgets use four successful runs from 2026-11-13 through 2026-11-16,
 including the [latest run](https://github.com/dragginzgame/ic-entropy/actions/runs/43965638971)

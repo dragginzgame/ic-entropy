@@ -8,7 +8,7 @@ FORMAT_RUST_ARGS := --extra-workspace qualification --extra-manifest-order packa
 LOCAL_TOOL_INSTALL_TARGETS := release-editor-setup qualification-server-setup
 LOCAL_TOOL_CHECK_TARGETS := release-editor-check qualification-server-check
 RELEASE_EDITOR_SETUP = bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-cargo-metadata --version 0.1.4 --bin ic-cargo-metadata --profile debug
-QUALIFICATION_SERVER_SETUP = bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-testkit --version 0.111.0 --example prepare_server --profile debug --features managed-server
+QUALIFICATION_SERVER_SETUP = bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-testkit --version 0.111.0 --bin ic-testkit-server --profile debug --features cli
 export RELEASE_DELIVERY
 include vendor/toko-tooling/make/consumer.mk
 include vendor/toko-tooling/make/cargo-dependencies.mk
@@ -107,8 +107,10 @@ QUALIFICATION_TARGET := $(CURDIR)/target/qualification
 QUALIFICATION_SERVER_DIRECTORY := $(CURDIR)/.tools/pocket-ic-managed
 .PHONY: install-qualification-tools qualification-check build-entropy-probe test-installed
 install-qualification-tools: qualification-server-setup
-	@server="$$($(QUALIFICATION_SERVER_SETUP) --check)" && \
-	  bash scripts/dev/setup-pocket-ic.sh "$$server" "$(QUALIFICATION_SERVER_DIRECTORY)"
+	@umask 077; server="$$($(QUALIFICATION_SERVER_SETUP) --check)" && \
+	  mkdir -p "$(CURDIR)/target/setup-pocket-ic" && \
+	  attempt="$$(mktemp -d "$(CURDIR)/target/setup-pocket-ic/attempt.XXXXXX")" && \
+	  exec "$$server" setup "$(QUALIFICATION_SERVER_DIRECTORY)" "$$attempt/evidence" /usr/bin/curl /usr/bin/gzip
 qualification-check:
 	cargo fmt --manifest-path qualification/Cargo.toml --all --check
 	CARGO_BUILD_WARNINGS=deny cargo clippy --locked --manifest-path qualification/Cargo.toml --target-dir "$(QUALIFICATION_TARGET)" -p entropy-probe --all-targets
@@ -142,5 +144,5 @@ qualification-server-check:
 release-editor-check:
 	@$(RELEASE_EDITOR_SETUP) --check
 qualification-tools-check:
-	ENTROPY_POCKET_IC_DIRECTORY="$(QUALIFICATION_SERVER_DIRECTORY)" \
-	  cargo test --locked --manifest-path qualification/Cargo.toml --target-dir "$(QUALIFICATION_TARGET)" -p entropy-probe --test installed prepared_server_is_admitted -- --exact
+	@server="$$($(QUALIFICATION_SERVER_SETUP) --check)" && \
+	  "$$server" check "$(QUALIFICATION_SERVER_DIRECTORY)"

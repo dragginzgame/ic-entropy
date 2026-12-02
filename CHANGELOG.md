@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.7.4] - Unreleased
+
+### 🔧 Changed
+
+- Refresh the locked Platform, Timers, Metrics and Logging dependencies.
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.3 for release and publication.
+
+### 🧪 Testing
+
+- Use Testkit's server CLI for PocketIC setup and offline checks.
+  [Entropy #5 — Use Testkit’s server CLI for explicit PocketIC setup](https://github.com/dragginzgame/ic-entropy/issues/5)
+
 ## [0.7.3] - 2026-11-30
 
 ### 🔧 Changed

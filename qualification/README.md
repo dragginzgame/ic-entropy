@@ -27,13 +27,13 @@ make test-installed
 ```
 
 Setup uses the shared Rust-tool installer for IC Testkit 0.111.0's
-`prepare_server` example with `managed-server`. The setup script explicitly
-downloads Testkit's selected archive; Testkit authenticates the archive and
-executable and performs bounded decompression. Prepared server bytes live under
-`.tools/pocket-ic-managed/`; earlier installations remain intact. Tests verify
-the prepared bytes without installing or downloading tools. Curl retries its
-recognized transient failures twice. Redacted download and preparation diagnostics
-live under `target/setup-pocket-ic/` and are uploaded by CI.
+`ic-testkit-server` CLI. Its `setup` command makes one bounded download attempt,
+authenticates the archive and executable, and performs bounded decompression.
+Retry a transient download failure by running `make install-qualification-tools`
+again. Prepared server bytes live under `.tools/pocket-ic-managed/`. Tests
+verify those bytes without fetching a server or installing tools. Each setup
+invocation retains evidence under `target/setup-pocket-ic/attempt.*/evidence/`.
+CI uploads the download and preparation reports from that directory.
 The driver explicitly owns the bounded server lifetime, attempts instance deletion,
 then stops and joins the server, checking for abandoned owners and cleanup errors.
 Build artifacts live under
@@ -45,8 +45,8 @@ Typed Wire calls live in the separate `ic-testkit-wire` adapter.
 This driver uses raw PocketIC calls and shares the canister's bounded Wire 0.34
 sparse frame layout.
 The native test starts the server after its binary is built.
-`make qualification-tools-check` admits the prepared server without downloading
-or installing it. Cargo may retrieve missing locked dependencies using the caller's
+`make qualification-tools-check` runs the CLI's offline `check` command.
+Cargo may retrieve missing locked dependencies using the caller's
 settings; offline mode is an explicit caller choice.
 
 The journey verifies:

@@ -75,7 +75,8 @@ jobs:
             ${{ runner.temp }}/early-setup/fetch-product/.attempt/diagnostic.log
             ${{ runner.temp }}/early-setup/fetch-qualification/status.txt
             ${{ runner.temp }}/early-setup/fetch-qualification/.attempt/diagnostic.log
-            target/setup-pocket-ic/**/*.log
+            target/setup-pocket-ic/attempt.*/evidence/download.txt
+            target/setup-pocket-ic/attempt.*/evidence/prepare.txt
             ${{ runner.temp }}/tools-install.log
             ${{ runner.temp }}/tools-check.log
           include-hidden-files: true
