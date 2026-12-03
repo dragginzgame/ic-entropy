@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.6] - Unreleased
+
+### 🔧 Changed
+
+- Refresh the locked Timers dependency to 0.46.22.
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.5, including documentation line counts.
+
+### 🧪 Testing
+
+- Update the qualification probe and driver to Wire 0.34.7.
+
 ## [0.7.5] - 2026-12-03
 
 ### 🔧 Changed

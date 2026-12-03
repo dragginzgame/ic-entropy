@@ -949,9 +949,9 @@ dependencies = [
 
 [[package]]
 name = "ic-timers"
-version = "0.46.21"
+version = "0.46.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72f426a9ec6ffc56f47127a1e143df0431db074fd792b49e577428366668723d"
+checksum = "90790cb0d304b1f1d00b87fe41303734262e9579ad5dc26d46ec0ea617f8b6bc"
 dependencies = [
  "ic-platform-runtime",
 ]
@@ -976,9 +976,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire"
-version = "0.34.6"
+version = "0.34.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da4ad4e66313bdf6866f8378320a8b385e95a66d04ac799d653b84463a6656e2"
+checksum = "3c9c77e5343a257f3441fe206af87aaaef064ec5724ede22de71277312614e67"
 dependencies = [
  "bytemuck",
  "ic-wire-derive",
@@ -989,9 +989,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire-derive"
-version = "0.34.6"
+version = "0.34.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69b9f734f33c4b741b3c9cc86e556bba62ae2c57ce5ea4d12db3d7ecd45c0ccf"
+checksum = "e59d88237350ebfe5153ddb9df6ca908d9c663b4698e6d900b9f666e9528422f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1790,9 +1790,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.47"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "aws-lc-rs",
  "once_cell",
@@ -2395,9 +2395,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.3"
+version = "0.47.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8dcc39cae39b49b29aacb7498f32d7b004b0b1aea97e1763f27be9b46e1a968"
+checksum = "87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4"
 
 [[package]]
 name = "tower"

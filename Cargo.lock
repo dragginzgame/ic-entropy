@@ -79,9 +79,9 @@ dependencies = [
 
 [[package]]
 name = "ic-timers"
-version = "0.46.21"
+version = "0.46.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72f426a9ec6ffc56f47127a1e143df0431db074fd792b49e577428366668723d"
+checksum = "90790cb0d304b1f1d00b87fe41303734262e9579ad5dc26d46ec0ea617f8b6bc"
 dependencies = [
  "ic-platform-runtime",
 ]
@@ -213,9 +213,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.3"
+version = "0.47.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8dcc39cae39b49b29aacb7498f32d7b004b0b1aea97e1763f27be9b46e1a968"
+checksum = "87229a77e2ccb49159f3cfc5adbaa2c2a01ad8a6473a34608a863771e56490d4"
 
 [[package]]
 name = "unicode-ident"
