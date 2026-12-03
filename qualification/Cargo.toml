@@ -22,7 +22,7 @@ ic-wire = { version = "0.34.0", default-features = false }
 serde = { version = "1.0.229", features = ["derive"] }
 
 # Tests and tooling
-ic-testkit = { version = "0.111.0", default-features = false }
+ic-testkit = { version = "0.111.1", default-features = false }
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
 toko-tooling = "=0.47.3"
 

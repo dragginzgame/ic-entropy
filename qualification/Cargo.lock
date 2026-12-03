@@ -864,9 +864,9 @@ dependencies = [
 
 [[package]]
 name = "ic-logging"
-version = "0.26.3"
+version = "0.26.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b10c61855f79d3d42558cccb1b5b08c10344d0719d875fa1fb2e7d8bb9c1e797"
+checksum = "6897206b0d331745f1373c0f9ebbce4c34dcf8298beeda9159e17a5bf1a18a95"
 
 [[package]]
 name = "ic-management-canister-types"
@@ -881,9 +881,9 @@ dependencies = [
 
 [[package]]
 name = "ic-metrics"
-version = "0.30.26"
+version = "0.30.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1c36d10932540ec716c22ab62edb235e5017d4586ad57c6fecf71160ea950da7"
+checksum = "a6cc3d8db6625bfe90c063d3c5d0a88d65a905fa36f6dbaeca586fe9b4ca8e57"
 
 [[package]]
 name = "ic-platform-macros"
@@ -934,9 +934,9 @@ dependencies = [
 
 [[package]]
 name = "ic-testkit"
-version = "0.111.0"
+version = "0.111.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ff89efd9284a1408db549e53ae1068c5dbc6a79f753d953ea20c670508f6176"
+checksum = "5136072e13e97e9a2f0e8625bbb4d7c7974c809c7f3e70ec765c4bffb05638c9"
 dependencies = [
  "ic-host-artifacts",
  "ic-host-fs",
@@ -976,9 +976,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire"
-version = "0.34.5"
+version = "0.34.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4c62a6d6919166367fa10b9af92146cf7fd28915c2d714c55dc270a2ef98fac2"
+checksum = "da4ad4e66313bdf6866f8378320a8b385e95a66d04ac799d653b84463a6656e2"
 dependencies = [
  "bytemuck",
  "ic-wire-derive",
@@ -989,9 +989,9 @@ dependencies = [
 
 [[package]]
 name = "ic-wire-derive"
-version = "0.34.5"
+version = "0.34.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "90b332e825407ec27ca8b29871cbc9c6a4557aeeed722bf7dcc2d65e788be157"
+checksum = "69b9f734f33c4b741b3c9cc86e556bba62ae2c57ce5ea4d12db3d7ecd45c0ccf"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1449,9 +1449,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
 name = "pin-project-lite"
-version = "0.2.18"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "pkg-config"

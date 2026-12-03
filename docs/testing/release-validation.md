@@ -18,6 +18,15 @@ The two-lock metadata fixture remains selected in repository CI; generic tooling
 regressions stay upstream. A normal release starts fresh, while recovery selects
 its saved attempt explicitly.
 
+For local development, use the [pinned Rust toolchain](../../rust-toolchain.toml).
+Run `make test`, `make lint`, `make check-wasm` or `make doc-check` for the
+corresponding feature matrix. See [AGENTS.md](../../AGENTS.md) for focused checks.
+Run `make deps-list` to list product packages and versions, or add
+`DEPENDENCY_MANIFEST=qualification/Cargo.toml` to include the probe. Use
+`toko-cloc` for product source counts and
+`toko-cloc --manifest qualification/Cargo.toml` for qualification source counts.
+Refresh the authenticated tooling snapshot with `make toko-tooling-update`.
+
 Active-crate tests, native/Wasm Clippy and Rustdoc cover all combinations of the
 optional buffered, metrics and logging features. The metrics cases protect shared
 store binding, cancellation/outcome attribution, latency-clock quality and

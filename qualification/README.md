@@ -26,7 +26,7 @@ make qualification-check
 make test-installed
 ```
 
-Setup uses the shared Rust-tool installer for IC Testkit 0.111.0's
+Setup uses the shared Rust-tool installer for IC Testkit 0.111.1's
 `ic-testkit-server` CLI. Its `setup` command makes one bounded download attempt,
 authenticates the archive and executable, and performs bounded decompression.
 Retry a transient download failure by running `make install-qualification-tools`

@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.7.5] - Unreleased
+
+### 🔧 Changed
+
+- Refresh the locked Metrics and Logging dependencies.
+
+### 🧪 Testing
+
+- Use Testkit 0.111.1 for installed qualification and PocketIC setup. Update
+  the qualification probe and driver to Wire 0.34.6.
+
+### 📚 Documentation
+
+- Lead the README with current installation and a fresh randomness example.
+  Keep the 0.6 upgrade instructions in release history.
+  [Entropy #6 — Make current Entropy setup easier to find than the 0.6 migration](https://github.com/dragginzgame/ic-entropy/issues/6)
+
 ## [0.7.4] - 2026-12-02
 
 ### 🔧 Changed
@@ -127,8 +144,10 @@
   Platform Runtime and upstream ChaCha20 are normal dependencies; the package
   no longer promises `no_std` support.
 - Remove the unpublished core package.
-- Rename the fixed log source and refill watchdog prefix to `ic-entropy`; update
-  host filters and imports using the README migration instructions.
+- Migrate consumers to the `ic-entropy` dependency and the `ic_entropy` import
+  path. Enable `buffered`, `metrics` and `logging` on that dependency as
+  needed. Use `ic-entropy` as the log source and refill watchdog prefix in host
+  filters.
 
 ### 🔧 Tooling
 
