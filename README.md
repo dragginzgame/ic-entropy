@@ -43,7 +43,7 @@ The [qualification guide](qualification/README.md) shows how to install PocketIC
 and run the standalone canister tests. See
 [development and release validation](docs/testing/release-validation.md) for
 workspace checks and shared tooling. The [changelog](CHANGELOG.md) records
-releases, including the [0.6 migration](CHANGELOG.md#060---2026-11-20).
+release history and upgrade instructions.
 
 ## Source origin
 

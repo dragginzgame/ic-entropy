@@ -7,6 +7,13 @@ case "$1" in
         exec bash vendor/toko-tooling/scripts/ci/read-cargo-workspace-version.sh --stable Cargo.toml
         ;;
     preflight)
+        awk -v version="${RELEASE_VERSION:?}" '/^## / {
+            found = ($0 == "## [" version "]" || $0 == "## [" version "] - Unreleased")
+            exit
+        } END { exit !found }' CHANGELOG.md || {
+            echo "Expected a prepared changelog entry for $RELEASE_VERSION in the selected ledger." >&2
+            exit 1
+        }
         bash vendor/toko-tooling/scripts/ci/check-release-source.sh
         make --no-print-directory install-host-tools install-rust-tools release-editor-setup install-qualification-tools
         cargo fetch --locked

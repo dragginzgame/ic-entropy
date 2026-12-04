@@ -1,226 +1,101 @@
-# Release validation and CI caches
+# Development, CI and release validation
 
-Shared tooling owns execution, metadata transactions, evidence admission and
-delivery recovery. Entropy's Make recipes and thin release adapter own the
-product crate, feature modes and installed qualification obligations.
+The [Makefile](../../Makefile) owns the commands and feature matrix. The
+[CI workflow](../../.github/workflows/ci.yml) owns host selection, timeouts,
+artifact paths and cache keys. The [release adapter](../../scripts/release/adapter.sh)
+connects the same checks to the installed Toko Tooling runner.
 
-| Flow | Entrypoints and trigger | Guarantee and input scope |
-| --- | --- | --- |
-| Development | Focused package tests, Clippy and Wasm selections in `AGENTS.md`, after affected product edits | Product behavior and compilation for the changed package, features and callers. |
-| Changed tooling | `make toko-tooling-check tools-check`; affected metadata, validation-dispatch, early setup, scanner and required-inventory fixtures | Installed registry bytes, prepared tools and actual consumer caller/failure contracts. Run fixtures when their wiring changes. |
-| Repository CI | `make ci fmt-check`, ordered rule checks and one history scan, on pushes/PRs | Product feature modes, Wasm, docs and installed qualification on every declared host, plus one repository secret scan. |
-| Release | `make release-patch`, `release-minor` or `release-major`, after explicit release authority | Fresh graph/pin/format admission, two-lock version preparation, the complete native stage on final-version source, commit/tag and Git delivery. |
-| Publication | `make publish`, for an affected publishable release | Fresh final-source and Cargo archive/registry admission; the native stage reuses an exact-input proof or executes. |
-| Recovery | `make release-resume VERSION=X.Y.Z`, for one saved failed release | Saved source, payload and destination admission; preserve failed evidence. Publication attempts separately require registry reconciliation before any retry. |
+## Local checks
 
-Consumer orchestration fixtures do not become unconditional release/upload gates.
-The two-lock metadata fixture remains selected in repository CI; generic tooling
-regressions stay upstream. A normal release starts fresh, while recovery selects
-its saved attempt explicitly.
+Use the [pinned Rust toolchain](../../rust-toolchain.toml). Select focused checks
+as described in [AGENTS.md](../../AGENTS.md). Use `make test`, `make lint`,
+`make check-wasm` and `make doc-check` for the full feature matrices.
+Follow the [PocketIC guide](../../qualification/README.md) for installed
+qualification.
 
-For local development, use the [pinned Rust toolchain](../../rust-toolchain.toml).
-Run `make test`, `make lint`, `make check-wasm` or `make doc-check` for the
-corresponding feature matrix. See [AGENTS.md](../../AGENTS.md) for focused checks.
-Run `make deps-list` to list product packages and versions, or add
-`DEPENDENCY_MANIFEST=qualification/Cargo.toml` to include the probe. Use
-`toko-cloc` for product source counts and
-`toko-cloc --manifest qualification/Cargo.toml` for qualification source counts.
-Refresh the authenticated tooling snapshot with `make toko-tooling-update`.
+`make check-rules` checks dependency pins and ownership in both workspaces,
+lexical Candid and CBOR boundaries, and Rust type headers. Review macro-expanded
+and semantic boundaries in the owning code. The probe's Wire endpoints are
+private test contracts. Entropy has no public canister Wire API to baseline.
 
-Active-crate tests, native/Wasm Clippy and Rustdoc cover all combinations of the
-optional buffered, metrics and logging features. The metrics cases protect shared
-store binding, cancellation/outcome attribution, latency-clock quality and
-refill/consumption accounting; run affected modes when these paths or their
-dependencies change.
-Logging cases protect optional forwarding, native setup refusal, passive backend
-refusals and refill transition callbacks outside model custody. The existing Make
-leaves feed CI, native release validation and publication admission. Qualification
-enables all three features and exercises host-owned metrics and shared IC Logging
-storage on PocketIC. The incremental release-stage cost of these feature checks
-is not yet measured; record it on the next ordinary delivery.
+`make validate-native` runs product Clippy first, then product tests, Wasm and
+Rustdoc, then qualification checks and the installed journey. Recursive Make
+phases preserve those dependencies with parallel scheduling.
 
-`make test-required-inventory` checks that unreadable directories fail both the
-compilation-cache inventory and the release source observer before an incomplete
-receipt or observation can be published. It also verifies readable cache
-seal/restore and that readable source reaches dependency observation. Repository
-CI selects this focused fixture; it has no release or publication effects.
+For workspace inventory, use `make deps-list` or
+`make deps-list DEPENDENCY_MANIFEST=qualification/Cargo.toml`. Run the installed
+[`toko-cloc` launcher](../../vendor/toko-tooling/scripts/dev/toko-cloc) from the
+repository root. Select `--manifest qualification/Cargo.toml` for probe source
+counts or `--docs .` for tracked Markdown counts.
 
-The release adapter admits graph, pins and formatting before preparation. It
-runs native lint, tests, Wasm and installed qualification from the committed
-final-version source before tagging/pushing. Publication invokes the same stage;
-Toko Tooling's exact-input runner either executes or admits the original proof
-with a new admission record. Both Cargo locks and every source-file byte/mode
-belong to the observation. Versions are never normalized or projected.
+## CI and diagnostics
 
-The consumer observer inventories local source (including new files), expanded
-registry packages, compiler/sysroot, native headers/linker inputs, executable
-bundles/receipts and the PocketIC server. Commands run with an explicit bounded
-environment, after fetching missing locked dependencies with the caller's Cargo
-settings. Explicit offline mode and other build/simulator overrides retain the
-ordinary gate and their original environment. Unqualified hosts also retain the
-ordinary gate; observation/custody failures refuse rather than silently skip.
-Linux reuse is qualified locally. macOS always executes until separately
-qualified. Source changes, missing proof, damaged logs and changed tool inputs
-cannot authorize reuse. Fresh package/archive and registry checks remain with
-the shared publication runner.
+Linux x86-64 and Apple Silicon run `make ci fmt-check`. The separate secrets
+job scans history once. CI restores pinned tool downloads, checks the compiler,
+fetches both locked graphs, and admits installed tools by receipt. Compiled
+tools are cached separately from PocketIC setup.
 
-Evidence is under `target/release-validation/stages/attempts/`; each admission
-names `executed` or `reused` and its original execution proof. Invalid candidates
-are retained with the verifier's diagnostic. Missing/exact-input mismatches take
-execution; the changed context inventories explain the mismatch. Interrupted or
-failed executions produce no success proof. Do not edit or copy stage evidence
-between checkouts or inject it into hosted build caches.
+On a CI failure, look at the setup, scanner-setup or validation artifact linked
+from the job. The workflow selects the files and retention policy:
 
-CI restores pinned tool downloads before bootstrap, then installs and admits
-the pinned host tools so the shared
-`prepare-rust-toolchain.sh --toolchain-file rust-toolchain.toml` entrypoint can
-parse the compiler policy. That file owns the channel, profile, components and
-Wasm target. Each host verifies the effective rustc/Cargo versions, checks
-installed components and targets, and retains checked compiler identities before
-dependency fetching. Qualify this setup
-with the workflow's `Prepare selected compiler` step. The Apple Silicon runner
-qualifies macOS execution.
+- [Compiler and fetch diagnostics](../../scripts/ci/setup-command.pl) retain
+  phase status, compiler identities on success, and bounded, redacted excerpts.
+  Tool logs and Testkit's setup reports are included in the setup artifact.
+- [Scanner setup](../../scripts/ci/setup-scanner.sh) reports a bounded,
+  redacted install log. Scanner findings and downloaded binaries are excluded
+  from that artifact.
+- Validation streams output to the job and retains it in `validation.log`.
+  A diagnostic upload cannot turn a failed command into a pass.
 
-CI uses the shared `vendor/toko-tooling/.github/actions/prepare-common-tools`
-action with custom Testkit/editor
-recipes included in the cache key and ordered setup/check hooks. Restored Cargo
-tools always pass their existing receipt and byte checks; missing or corrupt
-generations retain the installer's rebuild/refusal behavior. Common tool cache
-keys include compiler, native build environment, catalogs and installer inputs.
-Compiled-tool setup and checks include `ic-testkit-server`. A separate CI step
-runs its `setup` command so admitted compiled tools can be cached even if the
-download fails. Testkit owns the bounded download attempt, authentication,
-decompression and cancellation. CI uploads Testkit's structured download and
-preparation reports and lets the other host complete if setup fails.
+Compilation cache restores check the inventory of files, modes and digests.
+Cargo checks its own fingerprints afterward. An unusable cache drops only the
+declared build outputs. Default-branch CI saves admitted build outputs after
+validation. Release and publication evidence stay local to the checkout.
 
-CI job budgets use four successful runs from 2026-11-13 through 2026-11-16,
-including the [latest run](https://github.com/dragginzgame/ic-entropy/actions/runs/43965638971)
-and the [oldest sampled run](https://github.com/dragginzgame/ic-entropy/actions/runs/43470720840).
-Durations exclude runner queue time. The headroom accommodates cache misses and
-runner/download variation; these limits bound hangs rather than speed up passing runs.
+CI runs consumer fixtures with substituted inputs. For changes to the wiring,
+use the matching fixture:
 
-| Job/host | Longest observed | Job budget |
-| --- | --- | --- |
-| Core, Ubuntu 24.04 | 6m 51s | 20m |
-| Core, macOS 15 ARM | 8m 58s | 30m |
-| Secrets | 10s | 5m |
+- Setup diagnostics: `bash scripts/ci/test-early-setup.sh` or
+  `bash scripts/ci/test-scanner-setup.sh`.
+- Version and lockfile updates: `make test-release-metadata`.
+- Required cache and source inventory: `make test-required-inventory`.
+- Gate ordering, dispatch and cache recovery: `make test-validation-dispatch`.
 
-Tool preparation has an 8-minute step limit on Linux and a 12-minute limit on
-Apple Silicon (observed maxima 3m 11s and 4m 15s). PocketIC setup
-has 5 minutes (observed maximum 45s); validation has 15 minutes (observed maximum
-4m 8s). Shorter step limits leave time for the `always()` diagnostic uploads,
-each bounded to 2 minutes. Validation output streams to the job log and a retained
-artifact, with Bash failure and pipeline status preserved. Setup logs retain their
-existing redaction. Uploads are best effort if the overall job limit or runner
-termination is reached; they do not turn a failed or timed-out step into success.
+## Release and publication
 
-Compiler preparation (including host-tool bootstrap) and both locked Cargo
-fetches run through the installed `SetupDiagnostics.pm` helper via
-`scripts/ci/setup-command.pl`. Each started phase creates status metadata and a
-hidden `.attempt/diagnostic.log` under `$RUNNER_TEMP/early-setup/` before launch.
-On failure the shared helper drains output, redacts sensitive lines, neutralizes
-workflow commands and retains a tail of at most 100 lines/32 KiB, with omissions
-identified. Raw command output is not retained. Compiler success also retains
-the checked rustc/Cargo identities. Compiler preparation uses the host's tool
-budget; locked fetching has five minutes. The helper emits its excerpt after
-command completion; interruption can leave the initial incomplete marker rather
-than a completed failure diagnostic.
+Deploy delivers the current prepared version to GitHub first, then publishes
+that same version of each selected crates.io-eligible package. Private packages
+finish at GitHub. Start the next version when the next batch of work begins. The
+numbered pending changelog entry selects the version before deployment; the
+release command must produce exactly that number. For a Git-delivered tag with
+publication outstanding, resume its publication at the existing version.
 
-The always-run setup upload explicitly selects these metadata, identity and
-hidden log files alongside the existing tool/PocketIC logs, includes hidden
-files and refuses an empty selection. The following always-run report prints
-the retained evidence, links the 14-day artifact and fails on missing required
-phases/files, incomplete collection or upload failure. Collection/reporting
-cannot replace the original command's failing status. Run
-`bash scripts/ci/test-early-setup.sh` to exercise the actual workflow callers
-with substituted compiler/bootstrap and Cargo commands. It forces both locked
-fetch failures, builds a bounded local archive from the actual upload selection,
-checks redaction and original statuses, and rejects missing evidence, collector
-failure and upload failure. Linux CI selects this fixture once after common
-tool setup with a one-minute budget. These local substitutes do not establish
-hosted artifact upload/retrieval or macOS execution.
+The release preflight prepares tools and PocketIC. When publishing separately
+from a fresh checkout, first run `make install-tools install-qualification-tools`.
 
-The secrets job prepares its pinned Gitleaks scanner separately from scanning.
-Setup retains only `status.txt` and the hidden `.attempt/install.log` under
-`$RUNNER_TEMP/scanner-setup/`; the sanitized log is capped at 64 KiB, with
-oversized lines and truncation identified. URLs, known credential fields,
-sensitive environment values and private keys are redacted or omitted before
-retention. Bare Bearer credentials and labelled payload lines are omitted; report
-output neutralizes hosted workflow commands without altering retained log text.
-No scanner findings, executable downloads or installer archives are
-uploaded. Installation keeps its original exit status; collector failures are
-recorded separately and also fail setup. The always-run artifact/report steps
-include the selected hidden log, print a 4 KiB excerpt, link the 14-day artifact
-and explicitly fail on missing evidence or upload failure. Setup has 3 minutes
-and upload has 1 minute within the secrets job's existing 5-minute budget.
-Run `bash scripts/ci/test-scanner-setup.sh` for offline caller failure checks;
-Linux repository CI selects that fixture once after common tool setup, with a
-one-minute budget. It substitutes installer and artifact effects and performs no
-secret scan; these checks do not establish hosted artifact upload/retrieval.
-The streaming collector retains completed diagnostic lines before setup exits.
-Tooling's optional `SetupDiagnostics` helper returns its excerpt after completion,
-so it does not yet replace this retained evidence during a stalled setup.
+For a new delivery, select the release kind whose candidate matches the pending
+changelog version. The release runner tags and pushes that version to GitHub.
+Then publish the same version with `make publish`. If GitHub delivery completed
+and only publication remains, verify the tag and registry state before publishing.
 
-Compilation caches are limited to declared Cargo output directories, never
-release/publication evidence. Keys include host/architecture, runner image,
-compiler, source, manifests, locks and the tooling snapshot. A fallback restore
-can seed outputs from different source or
-locks on the same compiler/host image; Cargo rechecks their fingerprints and all
-normal tests still run. This never restores stage evidence or authorizes reuse.
-Saves happen only after successful default-branch validation, with a 4 GiB limit. Restores verify
-the complete file/mode/digest inventory. Missing/corrupt or unsupported caches
-discard only those disposable output directories and rebuild normally. The
-cache is an acceleration input, never validation evidence.
+| Entrypoint | What it does |
+| --- | --- |
+| `make release-patch`, `make release-minor`, `make release-major` | Check source, pins, graph and formatting. Prepare both product lock entries together, then qualify the final-version commit before tagging and pushing. |
+| `make publish` | Admit the final source and Cargo archive, run or reuse native validation, and verify the registry destination. |
+| `make release-resume VERSION=X.Y.Z` | Recover a saved release attempt after identifying the failed phase. Preserve its evidence and use the saved source and destination. |
 
-Run `make test-validation-dispatch` for consumer dispatch, failure, caller Cargo
-network settings, cache recovery and parallel Make ordering checks. CI selects
-this consumer fixture; it runs substitutes rather than product compilation. The real Linux stage must also demonstrate execution,
-reuse and invalidation through `scripts/release/native-stage.sh`.
+The product version advances in both locks. The private probe retains its own
+version and runs against the local product source. Hosted CI owns macOS
+execution. Local Linux evidence cannot establish it.
 
-Deployment latency runs from the authorized request through pushed GitHub refs
-and registry availability. Use existing release/publication attempts to report
-preparation, validation, packaging, Git delivery, upload and registry waiting.
-Local source changes cannot establish deployment savings. The next authorized
-release supplies the before/after comparison for [Entropy #1](https://github.com/dragginzgame/ic-entropy/issues/1); no benchmark release
-or additional recurring gate is required. Hosted cache hit/miss and macOS times
-remain separate, pending CI evidence.
+Release and publication share the [native stage](../../scripts/release/native-stage.sh).
+On Linux it fetches with the caller's Cargo settings, then binds reusable
+evidence to the exact source, locks, toolchain, dependency bytes, installed
+tools and PocketIC executable. Unsupported hosts or build-environment overrides
+run the ordinary gate. A missing or mismatched proof triggers execution.
+Observation or custody failures stop admission. Publication still checks the
+archive and registry when native validation is reused.
 
-## Target selection
-
-The active crate, consumer example and qualification probe compile the same source on
-native and Wasm. Runtime 0.23.23 supplies replication observation, update dispatch
-and HTTP pricing on both targets. Outside replicated execution the adapter refuses
-requests before claiming source custody. Timers 0.46.10 exposes the watchdog API
-to native builds. Installed qualification exercises actual randomness, timer
-dispatch and HTTP contention on the IC.
-
-## Rule checks and ordered validation
-
-`make check-rules` is the shared source/declaration admission for CI and release.
-It uses the installed Toko Tooling checkers for pins with Cargo inheritance,
-canonical IC/CBOR/hash dependency ownership in both workspaces, lexical Candid/CBOR
-references in `crates` and `qualification/entropy-probe`, and cross-module type
-headers. Private type layout, macro expansion and semantic ownership still need
-review. The empty Candid allowance policy grants no external DTO exceptions.
-These checks catch boundary drift before compilation and run when the selected
-source, declarations or rule tooling change. On 2026-11-20 the complete leaf took
-0.54 seconds on the local Linux host with prepared tools and locked metadata. This is local rule-check cost, not a
-release or hosted-CI timing; revisit it when widening the selected roots.
-
-Entropy ships libraries with no supported public canister Wire surface. The
-qualification probe's RPCs are private test contracts. Public Wire baseline
-comparison is therefore not selected; adding a supported public API would require
-baseline review and export matching against its release Wasm.
-
-`make validate-native` owns the existing product/native roster. It completes
-native Clippy before tests, Wasm and docs, then qualification lint/docs before
-building and running the installed probe. Separate recursive Make phases preserve
-that order with parallel scheduling. CI adds rule checks first and consumer
-fixtures afterward; release/publication use the same native target through their
-existing exact-input stage. No producer regression matrix is added.
-
-## Product and qualification versions
-
-The installed probe qualifies `ic-entropy` from its local manifest and version.
-The shared metadata transaction advances the product entry in both lockfiles.
-The private probe version and supplier selections are independent.
+Under `target/release-validation/stages/attempts/`, `admission.json` records
+execution or reuse and ties it to the original proof. Keep failed observations
+and logs. Do not edit, transfer or restore these records as build-cache inputs.

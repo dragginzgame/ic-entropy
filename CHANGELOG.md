@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.7.7] - Unreleased
+
+### 🔧 Changed
+
+- Refresh the locked Logging, Metrics and Timers dependencies.
+
+### 🔧 Tooling
+
+- Adopt Toko Tooling 0.47.7 in both workspaces.
+- Reject a release candidate whose version does not match the pending changelog.
+
+### 🧪 Testing
+
+- Update installed qualification to Wire 0.34.9.
+
+### 📚 Documentation
+
+- Clarify dependency, host lifecycle and validation guidance. Keep release and
+  qualification commands in their owning guides.
+
 ## [0.7.6] - 2026-12-03
 
 ### 🔧 Changed
